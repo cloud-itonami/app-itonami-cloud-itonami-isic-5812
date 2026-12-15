@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-5812
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.directorymailinglistpublishing.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-5812")
+  (:iri-base "https://itonami.cloud/ns/directory-mailing-list-publishing#")
+
+  (class :directory-mailing-list-publishing/DirectoryListingRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:directory-mailing-list-publishing/DomainGovernedArtifact])
+    (:primary-key :directory-mailing-list-publishing/entityId)
+    (:required [:directory-mailing-list-publishing/entityId :directory-mailing-list-publishing/listingId :directory-mailing-list-publishing/listingName :directory-mailing-list-publishing/categoryCode :directory-mailing-list-publishing/isVerified :directory-mailing-list-publishing/registrationTimestamp :directory-mailing-list-publishing/lastUpdated])
+    (:invariant "Every proposal must carry :effect :propose; any other effect value is permanently rejected by the governor.")
+    (:meaning "Actor-initiated proposal that enters the governor pipeline"))
+
+  (class :directory-mailing-list-publishing/SubscriberList
+    (:extends [:kotoba/Resource])
+    (:implements [:directory-mailing-list-publishing/DomainGovernedArtifact])
+    (:primary-key :directory-mailing-list-publishing/entityId)
+    (:required [:directory-mailing-list-publishing/entityId :directory-mailing-list-publishing/listId :directory-mailing-list-publishing/listName :directory-mailing-list-publishing/subscriberCount :directory-mailing-list-publishing/isVerified :directory-mailing-list-publishing/consentStatus :directory-mailing-list-publishing/createdTimestamp])
+    (:invariant "Three checks must all pass: listing-verified, effect-is-propose, and scope-exclusion (no direct privacy-compliance finalization).")
+    (:meaning "Hard, permanent, un-overridable validation gate in the governor pipeline"))
+
+  (class :directory-mailing-list-publishing/PublicationOperation
+    (:extends [:kotoba/Resource])
+    (:implements [:directory-mailing-list-publishing/DomainGovernedArtifact])
+    (:primary-key :directory-mailing-list-publishing/entityId)
+    (:required [:directory-mailing-list-publishing/entityId :directory-mailing-list-publishing/operationId :directory-mailing-list-publishing/operationType :directory-mailing-list-publishing/scheduledDate :directory-mailing-list-publishing/status :directory-mailing-list-publishing/targetRecordId :directory-mailing-list-publishing/isApproved])
+    (:invariant "Advisor trust is computed from proposal accuracy and governor decision outcomes; trust below threshold triggers escalation.")
+    (:meaning "Trust metric earned by the advisor through structured oversight cycles"))
+
+  (class :directory-mailing-list-publishing/DistributionCoordination
+    (:extends [:kotoba/Resource])
+    (:implements [:directory-mailing-list-publishing/DomainGovernedArtifact])
+    (:primary-key :directory-mailing-list-publishing/entityId)
+    (:required [:directory-mailing-list-publishing/entityId :directory-mailing-list-publishing/coordinationId :directory-mailing-list-publishing/channelType :directory-mailing-list-publishing/recipientCount :directory-mailing-list-publishing/deliveryStatus :directory-mailing-list-publishing/linkedOperationId :directory-mailing-list-publishing/dispatchedTimestamp])
+    (:invariant "Phase 0 is read-only; Phase 1 adds listing-record logging; Phase 2 adds publication and distribution; Phase 3 is full operation.")
+    (:meaning "Phase gate controlling which proposal-op allowlist actions are available"))
+
+  (class :directory-mailing-list-publishing/PrivacyConcernFlag
+    (:extends [:kotoba/Resource])
+    (:implements [:directory-mailing-list-publishing/DomainGovernedArtifact])
+    (:primary-key :directory-mailing-list-publishing/entityId)
+    (:required [:directory-mailing-list-publishing/entityId :directory-mailing-list-publishing/flagId :directory-mailing-list-publishing/concernType :directory-mailing-list-publishing/severity :directory-mailing-list-publishing/affectedRecordId :directory-mailing-list-publishing/isResolved :directory-mailing-list-publishing/raisedTimestamp])
+    (:invariant "No action may directly resolve a deletion/erasure request, consent-compliance ruling, or right-to-be-forgotten determination.")
+    (:meaning "Permanent exclusion zone preventing the actor from directly finalizing GDPR/CCPA compliance decisions"))
+
+  (class :directory-mailing-list-publishing/GovernorDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:directory-mailing-list-publishing/DomainGovernedArtifact])
+    (:primary-key :directory-mailing-list-publishing/entityId)
+    (:required [:directory-mailing-list-publishing/entityId :directory-mailing-list-publishing/decisionId :directory-mailing-list-publishing/outcome :directory-mailing-list-publishing/proposalId :directory-mailing-list-publishing/advisorTrustScore :directory-mailing-list-publishing/governorChecksPassed :directory-mailing-list-publishing/decidedTimestamp])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable audit record of a governor decision on a proposal, capturing the advise-govern-decide lifecycle outcome."))
+
+  (relation :directory-mailing-list-publishing/listingRecordHasPublication
+    (:from :directory-mailing-list-publishing/DirectoryListingRecord)
+    (:to :directory-mailing-list-publishing/PublicationOperation)
+    (:foreign-key :directory-mailing-list-publishing/entityId))
+
+  (relation :directory-mailing-list-publishing/subscriberListHasDistribution
+    (:from :directory-mailing-list-publishing/SubscriberList)
+    (:to :directory-mailing-list-publishing/DistributionCoordination)
+    (:foreign-key :directory-mailing-list-publishing/entityId))
+
+  (relation :directory-mailing-list-publishing/publicationOperationDrivesDistribution
+    (:from :directory-mailing-list-publishing/PublicationOperation)
+    (:to :directory-mailing-list-publishing/DistributionCoordination)
+    (:foreign-key :directory-mailing-list-publishing/entityId))
+
+  (relation :directory-mailing-list-publishing/privacyConcernFlagsRecord
+    (:from :directory-mailing-list-publishing/DirectoryListingRecord)
+    (:to :directory-mailing-list-publishing/PrivacyConcernFlag)
+    (:foreign-key :directory-mailing-list-publishing/entityId))
+
+  (relation :directory-mailing-list-publishing/governorDecisionResolvesProposal
+    (:from :directory-mailing-list-publishing/PublicationOperation)
+    (:to :directory-mailing-list-publishing/GovernorDecision)
+    (:foreign-key :directory-mailing-list-publishing/entityId))
+
+  (action :directory-mailing-list-publishing/log-listing-record
+    (:target :directory-mailing-list-publishing/DirectoryListingRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Log a new directory listing record into the store for governor verification. Only available in Phase 1+ and requires approval gating."))
+
+  (action :directory-mailing-list-publishing/schedule-publication-operation
+    (:target :directory-mailing-list-publishing/PublicationOperation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Propose a new publication operation for a verified listing record or subscriber list. Requires listing verification and propose-only effect."))
+
+  (action :directory-mailing-list-publishing/coordinate-distribution
+    (:target :directory-mailing-list-publishing/DistributionCoordination)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Propose distribution coordination for an approved publication operation to a specified channel. Available in Phase 2+ with approval gating."))
+
+  (action :directory-mailing-list-publishing/flag-privacy-concern
+    (:target :directory-mailing-list-publishing/PrivacyConcernFlag)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Raise a privacy concern flag on a directory listing record or subscriber list for governor review. Does not directly resolve compliance decisions."))
+
+  (action :directory-mailing-list-publishing/render-governor-decision
+    (:target :directory-mailing-list-publishing/GovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record the governor's decision (commit, hold, or escalate) on a proposed publication operation after completing all three hard checks."))
+
+)
