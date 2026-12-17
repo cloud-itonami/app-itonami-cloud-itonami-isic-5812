@@ -1,5 +1,3 @@
-export { coordinateDistribution } from './actions/coordinateDistribution.js';
-export { flagPrivacyConcern } from './actions/flagPrivacyConcern.js';
-export { logListingRecord } from './actions/logListingRecord.js';
-export { renderGovernorDecision } from './actions/renderGovernorDecision.js';
-export { schedulePublicationOperation } from './actions/schedulePublicationOperation.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';

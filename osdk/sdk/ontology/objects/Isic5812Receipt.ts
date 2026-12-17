@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PublicationOperation } from './PublicationOperation.js';
-import type { PrivacyConcernFlag } from './PrivacyConcernFlag.js';
+import type { Isic5812SchemeEntry } from './Isic5812SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,34 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace DirectoryListingRecord {
+export namespace Isic5812Receipt {
   export type PropertyKeys =
-    | 'categoryCode'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isVerified'
-    | 'lastUpdated'
-    | 'listingId'
-    | 'listingName'
-    | 'registrationTimestamp'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly privacyConcernFlags: PrivacyConcernFlag.ObjectSet;
-    readonly publicationOperations: PublicationOperation.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic5812SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CategoryCode'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly categoryCode: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,12 +58,6 @@ export namespace DirectoryListingRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -77,33 +70,39 @@ export namespace DirectoryListingRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastUpdated'
+     *   display name: 'ReceiptId'
      */
-    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ListingId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly listingId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ListingName'
+     *   display name: 'RootCid'
      */
-    readonly listingName: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationTimestamp'
+     *   display name: 'SchemeEntryId'
      */
-    readonly registrationTimestamp: $PropType['timestamp'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,38 +115,44 @@ export namespace DirectoryListingRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<DirectoryListingRecord, DirectoryListingRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic5812Receipt, Isic5812Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DirectoryListingRecord.Props = keyof DirectoryListingRecord.Props,
-  > = $Osdk.Instance<DirectoryListingRecord, OPTIONS, K>;
+    K extends keyof Isic5812Receipt.Props = keyof Isic5812Receipt.Props,
+  > = $Osdk.Instance<Isic5812Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DirectoryListingRecord.Props = keyof DirectoryListingRecord.Props,
+    K extends keyof Isic5812Receipt.Props = keyof Isic5812Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface DirectoryListingRecord extends $ObjectTypeDefinition {
+export interface Isic5812Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'DirectoryListingRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic5812Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: DirectoryListingRecord.ObjectSet;
-    props: DirectoryListingRecord.Props;
-    linksType: DirectoryListingRecord.Links;
-    strictProps: DirectoryListingRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'DirectoryListingRecord';
-    description: 'A registered and verified entry in a public directory, representing a business or entity listing managed by the publishing actor.';
-    displayName: 'Directory Listing Record';
+    objectSet: Isic5812Receipt.ObjectSet;
+    props: Isic5812Receipt.Props;
+    linksType: Isic5812Receipt.Links;
+    strictProps: Isic5812Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic5812Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-5812.';
+    displayName: 'ISIC-5812 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,25 +160,24 @@ export interface DirectoryListingRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      privacyConcernFlags: $ObjectMetadata.Link<PrivacyConcernFlag, true>;
-      publicationOperations: $ObjectMetadata.Link<PublicationOperation, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic5812SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CategoryCode'
+       *   display name: 'CanonicalTargetId'
        */
-      categoryCode: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,12 +193,6 @@ export interface DirectoryListingRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -207,33 +205,39 @@ export interface DirectoryListingRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'OntologyVerificationState'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastUpdated'
+       *   display name: 'ReceiptId'
        */
-      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ListingId'
+       *   display name: 'RepositoryAnchorId'
        */
-      listingId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ListingName'
+       *   display name: 'RootCid'
        */
-      listingName: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationTimestamp'
+       *   display name: 'SchemeEntryId'
        */
-      registrationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,22 +250,28 @@ export interface DirectoryListingRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.DirectoryListingRecord';
+    rid: 'ri.Isic5812Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const DirectoryListingRecord = {
+export const Isic5812Receipt = {
   type: 'object',
-  apiName: 'DirectoryListingRecord',
+  apiName: 'Isic5812Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.DirectoryListingRecord',
+    rid: 'ri.Isic5812Receipt',
   },
-} satisfies DirectoryListingRecord & { internalDoNotUseMetadata: { rid: string } } as DirectoryListingRecord;
+} satisfies Isic5812Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic5812Receipt;
